@@ -1,4 +1,3 @@
-// A fila de pedidos tem um tamanho fixo para mostrar uma fila estática.
 const MAXIMO = 5;
 let fila = new Array(MAXIMO);
 let quantidade = 0;
