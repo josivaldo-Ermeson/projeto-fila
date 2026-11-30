@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fila de Pedidos da Lanchonete</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="subtitle">Estrutura de dados na prática</p>
+      <h1>Fila de Pedidos</h1>
+      <p class="intro">Organize os pedidos que aguardam preparo. O primeiro pedido que chega é o primeiro a ser preparado (FIFO).</p>
+    </header>
+
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">Adicionar pedido</h2>
+      <form id="queue-form">
+        <label for="item-input">Descrição do pedido</label>
+        <div class="input-row">
+          <input id="item-input" type="text" placeholder="Ex.: X-burguer com batata" autocomplete="off">
+          <button type="submit">Enfileirar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="operations-title">
+      <h2 id="operations-title">Operações da fila</h2>
+      <div class="button-grid">
+        <button type="button" id="dequeue-button" class="secondary">Desenfileirar</button>
+        <button type="button" id="peek-button" class="secondary">Peek</button>
+        <button type="button" id="front-button" class="secondary">Front</button>
+        <button type="button" id="rear-button" class="secondary">Rear</button>
+        <button type="button" id="size-button" class="secondary">Size</button>
+        <button type="button" id="empty-button" class="secondary">IsEmpty</button>
+        <button type="button" id="print-button" class="secondary print-button">Print</button>
+      </div>
+    </section>
+
+    <section class="card queue-card" aria-labelledby="queue-title">
+      <div class="queue-heading">
+        <div>
+          <h2 id="queue-title">Pedidos aguardando preparo</h2>
+          <p class="queue-help">O próximo pedido fica na frente; novos pedidos entram no fim.</p>
+        </div>
+        <span id="queue-count" class="count">0 pedidos</span>
+      </div>
+      <div class="queue-markers" aria-hidden="true">
+        <span>FRENTE · próximo preparo</span>
+        <span>FIM · pedido mais recente</span>
+      </div>
+      <div id="queue-view" class="queue-view" aria-live="polite">
+        <p class="empty-queue">Ainda não há pedidos aguardando preparo.</p>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite">Adicione um pedido para começar.</p>
+    </section>
+
+    <footer>Fila estática em array fixo com capacidade para 5 pedidos.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
